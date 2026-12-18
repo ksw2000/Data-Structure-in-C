@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 
 // enum 的全稱為 enumeration 意思是列舉
 // 他是 C 語言的一種自定義型態
@@ -38,11 +39,14 @@ op trans(char c) {
         case '/':
             return divide;
     }
+    fprintf(stderr, "trans: unexpected input char %c\n", c);
+    exit(EXIT_FAILURE);
 }
 
 int main() {
     printf("false:%d, true:%d\n", false, true);
-    printf("add:%d ,minus:%d ,times:%d ,divide:%d ", add, minus, times, divide);
+    printf("add:%d ,minus:%d ,times:%d ,divide:%d\n", add, minus, times,
+           divide);
 
     return 0;
 }
