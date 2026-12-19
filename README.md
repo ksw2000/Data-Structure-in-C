@@ -5,10 +5,10 @@
 ### Catalog
 
 + [Pointer](./Pointer)
-    + [01-取址及取值符號.c](./Pointer/01-取址及取值符號.c)
-    + [02-利用指標更改記憶體內容.c](./Pointer/02-利用指標更改記憶體內容.c)
-    + [03-指標指向一大塊記憶體.c](./Pointer/03-指標指向一大塊記憶體.c)
-    + [04-陣列變數之名稱即陣列的位置.c](./Pointer/04-陣列變數之名稱即陣列的位置.c)
+    + [01-address-and-dereference.c](./Pointer/01-address-and-dereference.c)
+    + [02-modify-by-address.c](./Pointer/02-modify-by-address.c)
+    + [03-point-to-dynamic-mem.c](./Pointer/03-point-to-dynamic-mem.c)
+    + [Makefile](./Pointer/Makefile)
 + [String](./String)
     + [README.md](./String/README.md)
     + [sprintf.c](./String/sprintf.c)
