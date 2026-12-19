@@ -1,178 +1,231 @@
-// 參考 Fundamentals of data structures in c 2nd edition 第 177 頁
+// Given a set of elements and a collection of equivalence pairs, this program
+// identifies and prints all equivalence classes.
+//
+// reference: Fundamentals of data structures in c 2nd edition p.177
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-#define MAX_SIZE 24
+#include "list.h"
 
-enum boolean { FALSE, TRUE };
-typedef enum boolean bool;
+int* to_heap(int x) {
+    int* data = malloc(sizeof(int));
+    if (!data) {
+        fprintf(stderr, "to_heap error: malloc failed\n");
+        exit(EXIT_FAILURE);
+    }
+    *data = x;
+    return data;
+}
 
-struct node {
-    int data;
-    struct node* next;
-};
-typedef struct node* nodePointer;
+int node_to_int(const struct node* n) {
+    int* data = n->data;
+    return *data;
+}
+
+void list_print(const struct list* l) {
+    for (const struct node* p = l->head; p; p = p->next) {
+        printf("%d ", node_to_int(p));
+    }
+}
+
+void concatenate(struct list* dest, struct list* src) {
+    if (dest->tail) {
+        dest->tail->next = src->head;
+        dest->tail = src->tail;
+    } else {
+        dest->head = src->head;
+        dest->tail = src->tail;
+    }
+    src->head = NULL;
+    src->tail = NULL;
+}
 
 int main() {
-    short int out[MAX_SIZE];
-    nodePointer seq[MAX_SIZE];  // 建立MAX_SIZE個陣列 (linked-list 堆疊)
-    nodePointer x, y, top;
-    int i, j, n;
-
-    printf("Enter the size (<=%d)", MAX_SIZE);
-    scanf("%d", &n);
-    for (i = 0; i < n; i++) {
-        // initialize seq and out
-        out[i] = TRUE;  // 輸出時標記有沒有輸出過(可輸出標記為 TRUE)
-        seq[i] = NULL;  // 初始化為空的 (linked-list 堆疊)
+    int n = 0;
+    printf("Enter the size: ");
+    int parsed = scanf("%d", &n);
+    if (!parsed || !n) {
+        fprintf(stderr, "unexpected input size\n");
+        return EXIT_FAILURE;
     }
 
-    // phase 1: Input the equivalence pairs:
+    bool* visited = malloc(n * sizeof(bool));
+    struct list* seq = malloc(n * sizeof(struct list));
+    // initialize visited and seq
+    for (int i = 0; i < n; i++) {
+        visited[i] = false;  // marked for not visited
+        list_init(seq + i);  // initialize list
+    }
+
+    // phase 1: input the equivalence pairs
     do {
+        int x = 0;
+        int y = 0;
         printf("Enter a pair of number (-1 -1 to quit): ");
-        scanf("%d %d", &i, &j);
+        int parsed = scanf("%d %d", &x, &y);
+        if (parsed != 2) {
+            fprintf(stderr, "unexpected input pair number\n");
+            return EXIT_FAILURE;
+        }
+        // break if out of bound
+        if (!(x >= 0 && x < n && y >= 0 && y < n)) {
+            break;
+        }
 
-        x = malloc(sizeof(*x));
-        x->data = j;
-        x->next = seq[i];
-        seq[i] = x;
+        // append y to seq[x], and append x to seq[y]
+        list_append(&seq[x], to_heap(y));
+        list_append(&seq[y], to_heap(x));
+    } while (true);
 
-        x = malloc(sizeof(*x));
-        x->data = i;
-        x->next = seq[j];
-        seq[j] = x;
-    } while (i >= 0);
-    /*
-        seq[] 存放的樣的如下
-        比如輸入 0 1
-        [0] -> 1 -> NULL
-        [1] -> 0 -> NULL
-        [2] -> NULL
-        [3] -> NULL
-        ...
+    // print the structure currently (adjacency list)
+    for (int i = 0; i < n; i++) {
+        printf("seq[%d]: ", i);
+        list_print(&seq[i]);
+        printf("\n");
+    }
 
-        再輸入 1 3
-        [0] -> 3 -> 1 -> NULL
-        [1] -> 0 -> NULL
-        [2] -> NULL
-        [3] -> 1 -> NULL
-        ...
-    */
-
-    // phase 2: Output the equivalence classes:
-    for (i = 0; i < n; i++) {
-        if (out[i]) {  // 如果可印出(輸出)
-            printf("\nNew class:%5d", i);
-            out[i] = FALSE;  // 因為已印出，不可再輸出所以標記為 FALSE
-            x = seq[i];
-            top = NULL;  // 初始化堆疊
-            for (;;) {
-                // 再 x 能走的情況盡可能往右走
-                while (x) {
-                    j = x->data;
-                    if (out[j]) {
-                        printf("%5d", j);
-                        out[j] = FALSE;
-                        y = x->next;    // (1)
-                        x->next = top;  // (2)
-                        top = x;        // (3)
-                        x = y;          // (4)
-                /*
-                    ## 注意 x->next 表示不同概念
-                    ## x->next 在等號左側是 (b)
-                    ## x->next 在等號右側是 (f)
-
-                        x  (e)        x->next (f)
-                    [ data (a)]      [data2 (c)]
-                    [ next (b)] ->   [next2 (d)]
-
-                    (1) 暫存 x->next (f)的位置
-                    (2) 更動 (b) 的位置 (也就是為何 (1) 要暫存)
-                    (3) top = x (e)
-                    (4) x = y 其實也就是 (f)
-
-                    (1)(4) 是為了讓 x 能繼續往下
-                    (2)(3) 是為了形成 top 串鏈堆疊
-
-                    也就是說在以印出的情況下
-                    x 會往繼續往串列下方走 i.e. x 會從指向 (e) 被更動成 (f)
-                    而 x 走過的地方的 next 值 (b) 部份 會被更動成 top 值
-                    目的是為了形成 top 鏈
-                    top 是為了提供其他可走訪的 node 所組成的 linked list
-
-                    *****************************************************************
-                    *  top 本身就是一個 linked list stack 只是他是用現有的 node 串起來 *
-                    *****************************************************************
-
-                    如果不用現有的空間另外開一個堆疊來實作也是可
-                    (浪費記憶體)
-                    課本提供的版本過於精簡，實在令人難懂，助教最愛出這種
-                    所以有可能會挖空 (1)(2)(3)(4) 出成題目
-                */
-                    } else {
-                        x = x->next;
-                    }
-                }
-
-                // 若 x 沒了就把 top 鏈 pop 出來
-                if (!top) {
-                    break;
-                } else {
-                    // top->data 會儲存在這個 "equivalence" 中的值
-                    x = seq[top->data];
-                    // top->next 會儲存上一個 top 值
-                    top = top->next;
-                    // 可以回翻上一步的程式碼，應該能理解
-                    // 我是覺得不太好理解了，我自己看了很多遍
-                }
+    // phase 2: merge the equivalence classes:
+    for (int i = 0; i < n; i++) {
+        if (visited[i]) {
+            continue;
+        }
+        visited[i] = true;
+        struct node* top = seq[i].head;
+        for (; top; top = top->next) {
+            int j = node_to_int(top);
+            if (!visited[j]) {
+                // merge
+                concatenate(&seq[i], &seq[j]);
+                visited[j] = true;
             }
         }
     }
 
-    printf("\n");
+    // phase3: print the list
+    for (int i = 0; i < n; i++) {
+        visited[i] = false;
+    }
+    for (int i = 0; i < n; i++) {
+        if (!seq[i].head) {
+            continue;
+        }
+        printf("New class: %2d ", i);
+        visited[i] = true;
+        for (struct node* p = seq[i].head; p; p = p->next) {
+            int val = node_to_int(p);
+            if (!visited[val]) {
+                printf("%d ", val);
+                visited[val] = true;
+            }
+        }
+        printf("\n");
+    }
+
+    // free the node in list
+    for (int i = 0; i < n; i++) {
+        for (struct node* p = seq[i].head; p; p = p->next) {
+            free(p->data);
+        }
+        list_free(&seq[i]);
+    }
+    free(seq);
+    free(visited);
+
     return 0;
 }
 
-/*
-    測試測資
-    6
-    0 1
-    1 3
-    3 5
-    2 4
-*/
+// Example:
+// 6
+// 0 1
+// 1 3
+// 3 5
+// 2 4
+// -1 -1
 
-// For example
-// [0] -> 1
-// [1] -> 3 -> 0
-// [2] -> 4
-// [3] -> 5
-// [4] -> 2
-// [5] -> 3
+// seq[0]: 1
+// seq[1]: 0 3
+// seq[2]: 4
+// seq[3]: 1 5
+// seq[4]: 2
+// seq[5]: 3
+// New class:  0 1 3 5
+// New class:  2 4
 
-// step1 從 0 走訪出 1  (現在 0 -> 1)
-// top = (1, NULL)
-// x 沒了，看 top
+// merge phase: step 1 look at 1, merge seq[1]
+//
+// seq[0]: 1 0 3
+//         ^
+// seq[1]:
+// seq[2]: 4
+// seq[3]: 1 5
+// seq[4]: 2
+// seq[5]: 3
 
-// 展開 top
-// x = 1, top = NULL (top往下走)
-// 從 1 走訪出 3        (現在 0 -> 1 -> 3)
-// top = (3, NULL)
-// 因為 x 還有，繼續往右走訪出 0 (走過了跳過)
-// x 沒了，看 top
+// merge phase: step 2 look at 0, visited[0] is true, skip
+//
+// seq[0]: 1 0 3
+//           ^
+// seq[1]:
+// seq[2]: 4
+// seq[3]: 1 5
+// seq[4]: 2
+// seq[5]: 3
 
-// 展開 top
-// x = 3, top = NULL (top往下走)
-// 從 3 走訪出 5        (現在 0 -> 1 -> 3 -> 5)
-// top = (5, NULL)
-// x 沒了，看 top
+// merge phase: step 3 look at 3, merge seq[3]
+//
+// seq[0]: 1 0 3 1 5
+//             ^
+// seq[1]:
+// seq[2]: 4
+// seq[3]:
+// seq[4]: 2
+// seq[5]: 3
 
-// 展開top
-// x = 5 top = NULL (top往下走)
-// 從 5 走訪到 3 (但走訪過了
-// x 沒了，看 top
-// top 也沒了
+// merge phase: step 4 look at 1, visited[0] is true, skip
+//
+// seq[0]: 1 0 3 1 5
+//               ^
+// seq[1]:
+// seq[2]: 4
+// seq[3]:
+// seq[4]: 2
+// seq[5]: 3
 
-// 結果：0 -> 1 -> 3 -> 5
-// 但還沒完，只走了一條
-// 下一條從 1 開始(但 1 抓過)
-// 所以從 2 開始 (直到最後一個數)
+// merge phase: step 5 look at 5, merge seq[5]
+//
+// seq[0]: 1 0 3 1 5 3
+//                 ^
+// seq[1]:
+// seq[2]: 4
+// seq[3]:
+// seq[4]: 2
+// seq[5]:
+
+// merge phase: step 6 look at 3, visited[3] is true, skip
+//
+// seq[0]: 1 0 3 1 5 3
+//                   ^
+// seq[1]:
+// seq[2]: 4
+// seq[3]:
+// seq[4]: 2
+// seq[5]:
+
+// merge phase: step 7 look at 4, merge seq[4]
+//
+// seq[0]: 1 0 3 1 5 3
+// seq[1]:
+// seq[2]: 4 2
+//         ^
+// seq[3]:
+// seq[4]:
+// seq[5]:
+
+// final status
+//
+// seq[0]: 1 0 3 1 5 3
+// seq[1]:
+// seq[2]: 4 2
+// seq[3]:
+// seq[4]:
+// seq[5]:

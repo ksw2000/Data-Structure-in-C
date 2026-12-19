@@ -1,6 +1,5 @@
-// 取得「環狀鍵結串列」長度
+// 08-length-circular.c shows how to compute the length of circular linked list
 #include <stdio.h>
-#include <stdlib.h>
 
 struct node {
     int data;
@@ -8,7 +7,7 @@ struct node {
 };
 typedef struct node* Node;
 
-void insertFront(Node* last, Node insertThis) {
+void insert_front(Node* last, Node insertThis) {
     if (!(*last)) {
         *last = insertThis;
         insertThis->next = insertThis;
@@ -18,51 +17,44 @@ void insertFront(Node* last, Node insertThis) {
     }
 }
 
-Node createNode(int data) {
-    Node n = malloc(sizeof(*n));
-    n->data = data;
-    n->next = NULL;
-    return n;
-}
-
 int length(Node last) {
-    int count = 0;
-    Node current;
-    if (last) {
-        for (current = last->next; current != last; current = current->next) {
-            count++;
-        }
-        //最後一個會沒算到
+    if (!last) {
+        return 0;
+    }
+    int count = 1;
+    for (Node p = last->next; p != last; p = p->next) {
         count++;
     }
     return count;
 }
 
 int main() {
-    Node A = createNode(10);
-    Node B = createNode(20);
-    Node C = createNode(30);
-    Node D = createNode(40);
-    Node E = createNode(50);
-    Node F = createNode(60);
+    struct node A = {10, NULL};
+    struct node B = {20, NULL};
+    struct node C = {30, NULL};
+    struct node D = {40, NULL};
+    struct node E = {50, NULL};
+    struct node F = {60, NULL};
 
     Node last = NULL;
-    insertFront(&last, A);
-    insertFront(&last, B);
-    insertFront(&last, C);
+    insert_front(&last, &A);
+    insert_front(&last, &B);
+    insert_front(&last, &C);
 
     // C -> B -> A
-    printf("該環狀鍵結串列長度：%d\n", length(last));
-
-    insertFront(&last, D);
-    insertFront(&last, E);
-    insertFront(&last, F);
+    printf("length of circular linked list: %d\n", length(last));
+    // length of circular linked list: 3
+    insert_front(&last, &D);
+    insert_front(&last, &E);
+    insert_front(&last, &F);
 
     // F -> E -> D -> C -> B -> A
-    printf("該環狀鍵結串列長度：%d\n", length(last));
+    printf("length of circular linked list: %d\n", length(last));
+    // length of circular linked list: 6
 
     last = NULL;
-    printf("該環狀鍵結串列長度：%d\n", length(last));
+    printf("length of circular linked list: %d\n", length(last));
+    // length of circular linked list: 0
 
     return 0;
 }

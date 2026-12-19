@@ -1,54 +1,58 @@
-// 在 Linked list 中的其中一個 Node 後插入一個新的 Node
+// 03-insert.c shows how to append a new node to the end of a linked list.
 #include <stdio.h>
 #include <stdlib.h>
-#include "lib/linkedlist.h"
+#include "list.h"
 
-void insert(LinkedList* l, Node* insertAfterHere, char* insertThis) {
-    // 檢查該佇列是否為空
-    // 該佇列不為空
-    if (l->first) {
-        Node* newNode = malloc(sizeof(Node));
-        newNode->data = (void*)insertThis;
-        newNode->next = insertAfterHere->next;
-        insertAfterHere->next = newNode;
+void insert(struct list* l, struct node* insertAfterHere, void* data) {
+    struct node* n = malloc(sizeof(struct node));
+    n->data = data;
+    // 檢查該 linked list 是否為空，若不為空則修改 insertAfterHere
+    if (l->head) {
+        n->next = insertAfterHere->next;
+        insertAfterHere->next = n;
+        // 注意如果 n 在最末尾，必需更新 tail 值
+        if (!n->next) {
+            l->tail = n;
+        }
     } else {
-        // 為空的話直接用先前寫好 append 語法就好了
-        // 課本上的實作也類似，課本是直接更改指向 first 的那個 Node
-        l->append(l, (void*)insertThis);
+        l->head = n;
+        l->tail = n;
     }
 }
 
-void printList(LinkedList* l) {
-    Node* current;
-    for (current = l->first; current; current = current->next) {
-        printf("%s -> ", (char*)(current->data));
+void list_print(const struct list* l) {
+    for (const struct node* p = l->head; p; p = p->next) {
+        printf("%s -> ", (char*)(p->data));
     }
     printf("NULL\n");
 }
 
 int main() {
-    LinkedList* l = __LinkedList__();
+    struct list l;
+    list_init(&l);
 
-    Node* BAT = l->append(l, "BAT");
-    Node* CAT = l->append(l, "CAT");
-    Node* EAT = l->append(l, "EAT");
-    Node* FAT = l->append(l, "FAT");
-    Node* HAT = l->append(l, "HAT");
+    list_append(&l, "BAT");
+    struct node* CAT = list_append(&l, "CAT");
+    list_append(&l, "EAT");
+    list_append(&l, "FAT");
+    struct node* HAT = list_append(&l, "HAT");
 
-    // (1) 原先的串列
-    printList(l);
-    // OUTPUT: BAT -> CAT -> EAT -> FAT -> HAT -> NULL
+    list_print(&l);
+    // BAT -> CAT -> EAT -> FAT -> HAT -> NULL
 
-    // (2) 在該串列的 CAT 與 EAT 中插入 DAT
-    insert(l, CAT, "DAT");
-    printList(l);
-    // OUTPUT: BAT -> CAT -> DAT -> EAT -> FAT -> HAT -> NULL
+    // 在該串列的 CAT 與 EAT 中插入 DAT
+    insert(&l, CAT, "DAT");
+    list_print(&l);
+    // BAT -> CAT -> DAT -> EAT -> FAT -> HAT -> NULL
 
-    // (3) 新建空串列，空串列使用 insert 的效果
-    LinkedList* m = __LinkedList__();
-    insert(m, NULL, "DAT");
-    printList(m);
-    // OUTPUT: DAT -> NULL
+    // 在串列末尾 (HAT) 加入 IAT
+    insert(&l, HAT, "IAT");
+    // 此時 l->tail 必需更新成 IAT, 若無則後序 append 為出錯
+    list_append(&l, "JAT");
+    list_print(&l);
+    // BAT -> CAT -> DAT -> EAT -> FAT -> HAT -> IAT -> JAT -> NULL
+
+    list_free(&l);
 
     return 0;
 }

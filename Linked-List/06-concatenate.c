@@ -1,64 +1,58 @@
-// 串接兩個 Linked list
+// 06-concatenate.c shows how to concatenate two linked lists.
 #include <stdio.h>
-#include <stdlib.h>
-#include "lib/linkedlist.h"
+#include "list.h"
 
-LinkedList* concatenate(LinkedList* dest, LinkedList* src) {
+// concatenate appends src into the end of dest
+// src will be reset after concatenate
+void concatenate(struct list* dest, struct list* src) {
     // 當 dest 串列不為空時直接將來源其結尾 next 指向 src 串列的頭
-    if (dest->first) {
-        dest->last->next = src->first;
+    if (dest->tail) {
+        dest->tail->next = src->head;
+        dest->tail = src->tail;
     } else {
         // 若 dest 為空則直接將 dest 的頭指向 src 的頭，dest的尾指向 src 的尾
-        dest->first = src->first;
-        dest->last = src->last;
+        dest->head = src->head;
+        dest->tail = src->tail;
     }
-    return dest;
+    src->head = NULL;
+    src->tail = NULL;
 }
 
-void printList(LinkedList* l) {
-    Node* current;
-    for (current = l->first; current; current = current->next) {
-        printf("%s -> ", (char*)(current->data));
+void list_print(const struct list* l) {
+    for (const struct node* p = l->head; p; p = p->next) {
+        printf("%s -> ", (char*)(p->data));
     }
     printf("NULL\n");
 }
 
-
 int main() {
-    LinkedList* l = __LinkedList__();
-    l->append(l, "BAT");
-    l->append(l, "CAT");
-    l->append(l, "EAT");
-    l->append(l, "FAT");
+    struct list l;
+    list_init(&l);
+    list_append(&l, "BAT");
+    list_append(&l, "CAT");
+    list_append(&l, "EAT");
+    list_append(&l, "FAT");
 
     printf("l: \t");
-    printList(l);
-    // OUTPUT: BAT -> CAT -> EAT -> FAT -> NULL
+    list_print(&l);
+    // BAT -> CAT -> EAT -> FAT -> NULL
 
-    LinkedList* m = __LinkedList__();
-    m->append(m, "HAT");
-    m->append(m, "JAT");
-    m->append(m, "LAT");
-    m->append(m, "MAT");
-    
+    struct list m;
+    list_init(&m);
+    list_append(&l, "HAT");
+    list_append(&l, "JAT");
+    list_append(&l, "LAT");
+    list_append(&l, "MAT");
+
     printf("m: \t");
-    printList(m);
-    // OUTPUT: HAT -> JAT -> LAT -> MAT -> NULL
+    list_print(&m);
+    // HAT -> JAT -> LAT -> MAT -> NULL
 
     printf("l + m: \t");
-    l = concatenate(l, m);
-    printList(l);
-    // OUTPUT: BAT -> CAT -> EAT -> FAT -> HAT -> JAT -> LAT -> MAT -> NULL
+    concatenate(&l, &m);
+    list_print(&l);
+    // BAT -> CAT -> EAT -> FAT -> HAT -> JAT -> LAT -> MAT -> NULL
 
-    LinkedList* s = __LinkedList__();
-    printf("s: \t");
-    printList(s);
-    // OUTPUT: NULL
-
-    printf("s + m: \t");
-    s = concatenate(s, m);
-    printList(s);
-    // OUTPUT: HAT -> JAT -> LAT -> MAT -> NULL
-
+    list_free(&l);
     return 0;
 }
