@@ -2,20 +2,17 @@
 #include <string.h>
 
 int main() {
-    char destination[16] = "hello ";
-    char source[] = "world";
+    char dest[16] = "hello ";
+    char src[] = "world";
 
-    strcat(destination, source);
-    printf(destination);
+    strcat(dest, src);
+    printf("%s\n", dest);
     // hello world
 
-    printf("\n");
-
     // 也可以由一個字元指標去接收
-    char destination2[16] = "是在";
-    char* result;
-    result = strcat(destination2, destination);
-    printf(result);
+    char dest2[32] = "是在";
+    const char* result = strcat(dest2, dest);
+    printf("%s\n", result);
     // 是在hello world
 
     return 0;
