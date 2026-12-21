@@ -7,9 +7,8 @@
 // average performance: O(n^2)
 
 void insertionSort(int* list, int len) {
-    int i, j;
-    for (i = 1; i < len; i++) {
-        for (j = i; j > 0 && list[j] < list[j - 1]; j--) {
+    for (int i = 1; i < len; i++) {
+        for (int j = i; j > 0 && list[j] < list[j - 1]; j--) {
             // swap list[j] with list[j-1]
             list[j] = list[j] ^ list[j - 1];
             list[j - 1] = list[j] ^ list[j - 1];
@@ -18,9 +17,8 @@ void insertionSort(int* list, int len) {
     }
 }
 
-void printList(int* list, int len) {
-    int i = 0;
-    for (i = 0; i < len; i++) {
+void printList(const int* list, int len) {
+    for (int i = 0; i < len; i++) {
         printf("%d ", list[i]);
     }
     printf("\n");

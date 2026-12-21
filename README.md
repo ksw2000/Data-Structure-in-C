@@ -44,6 +44,7 @@
     + [02-circular.c](./Queue/02-circular.c)
     + [03-by-dynamic-array.c](./Queue/03-by-dynamic-array.c)
     + [04-by-linked-list.c](./Queue/04-by-linked-list.c)
+    + [Makefile](./Queue/Makefile)
 + [Linked-List](./Linked-List)
     + [01-basic.c](./Linked-List/01-basic.c)
     + [02-custom-lib.c](./Linked-List/02-custom-lib.c)
@@ -61,6 +62,7 @@
     + [Red-Black-Tree.c](./Tree/Red-Black-Tree.c)
 + Heap
     + [01-simple-max-heap.c](./Heap/01-simple-max-heap.c)
+    + [Makefile](./Heap/Makefile)
 + Graph
 + Sorting
     + [bubble-sort.c](./Sorting/bubble-sort.c)
@@ -69,6 +71,7 @@
     + [merge-sort.c](./Sorting/merge-sort.c)
     + [quick-sort.c](./Sorting/quick-sort.c)
     + [README.md](./Sorting/README.md)
+    + [Makefile](./Sorting/Makefile)
 
 
 ## C 與 C++ 不同之處

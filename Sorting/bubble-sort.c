@@ -7,9 +7,8 @@
 // average performance: O(n^2)
 
 void bubbleSort(int* list, int len) {
-    int i, j;
-    for (i = 0; i < len - 1; i++) {
-        for (j = 0; j < len - 1 - i; j++) {
+    for (int i = 0; i < len - 1; i++) {
+        for (int j = 0; j < len - 1 - i; j++) {
             // swap list[j] with list[j+1] whenever list[j] > list[j+1]
             if (list[j] > list[j + 1]) {
                 list[j] = list[j + 1] ^ list[j];
@@ -20,9 +19,8 @@ void bubbleSort(int* list, int len) {
     }
 }
 
-void printList(int* list, int len) {
-    int i = 0;
-    for (i = 0; i < len; i++) {
+void printList(const int* list, int len) {
+    for (int i = 0; i < len; i++) {
         printf("%d ", list[i]);
     }
     printf("\n");

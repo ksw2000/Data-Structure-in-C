@@ -1,9 +1,5 @@
 # Data Structure Chapter 7 Sorting
 
-期末考考試範圍
-
-ch5的p15~ch7的p49
-
 ## 7.1 Motivation
 
 ### Sequential Search
@@ -37,7 +33,7 @@ O(log<sub>2</sub>n)
 
 ## 7.2 Insertion Sort
 
-建立一個 insert 函數可以把 e 插入 1 到 i 已排序的陣列中，插入後會有 1 到 i+1 個排好的陣列，另一方面，再插入時是由後面往前面插
+建立一個 insert 函式可以把 e 插入 1 到 i 已排序的陣列中，插入後會有 1 到 i+1 個排好的陣列，另一方面，再插入時是由後面往前面插
 
 ```c
 /*insert e into the ordered list a[1:i] s.t. the resulting list a[i:i+1] is also ordered, the array a must have space allocated for at least i+2 elements*/

@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#define cutoff 4
+#define cutoff (4)
 
 // not in-place
 // stable
@@ -9,9 +9,8 @@
 // average performance: O(nlogn)
 
 void insertionSort(int* list, int len) {
-    int i, j;
-    for (i = 1; i < len; i++) {
-        for (j = i; j > 0 && list[j] < list[j - 1]; j--) {
+    for (int i = 1; i < len; i++) {
+        for (int j = i; j > 0 && list[j] < list[j - 1]; j--) {
             // swap list[j] with list[j-1]
             list[j] = list[j] ^ list[j - 1];
             list[j - 1] = list[j] ^ list[j - 1];
@@ -55,9 +54,8 @@ void mergeSort(int* list, int len) {
     return;
 }
 
-void printList(int* list, int len) {
-    int i = 0;
-    for (i = 0; i < len; i++) {
+void printList(const int* list, int len) {
+    for (int i = 0; i < len; i++) {
         printf("%d ", list[i]);
     }
     printf("\n");
