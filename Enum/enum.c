@@ -44,9 +44,11 @@ op trans(char c) {
 }
 
 int main() {
-    printf("false:%d, true:%d\n", false, true);
-    printf("add:%d ,minus:%d ,times:%d ,divide:%d\n", add, minus, times,
+    printf("false: %d, true: %d\n", false, true);
+    // false: 0, true: 1
+    printf("add: %d ,minus: %d ,times: %d ,divide: %d\n", add, minus, times,
            divide);
+    // add: 0 ,minus: 1 ,times: 2 ,divide: 3
 
     return 0;
 }

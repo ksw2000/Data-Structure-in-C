@@ -28,6 +28,7 @@
     + [Makefile](./Union/Makefile)
 + [Enum](./Enum)
     + [enum.c](./Enum/enum.c)
+    + [Makefile](./Enum/Makefile)
 + [Array](./Array)
     + [01-動態宣告二維陣列.c](./Array/01-動態宣告二維陣列.c)
 + Sparse Matrix
