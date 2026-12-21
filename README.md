@@ -30,7 +30,9 @@
     + [enum.c](./Enum/enum.c)
     + [Makefile](./Enum/Makefile)
 + [Array](./Array)
-    + [01-動態宣告二維陣列.c](./Array/01-動態宣告二維陣列.c)
+    + [01-return-array.c](./Array/01-return-array.c)
+    + [02-dynamic-2d-array.c](./Array/02-dynamic-2d-array.c)
+    + [Makefile](./Array/Makefile)
 + Sparse Matrix
 + [Stack](./Stack)
     + [01-by-static-array.c](./Stack/01-by-static-array.c)
