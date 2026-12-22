@@ -59,9 +59,10 @@
     + [09-equivalence.c](./Linked-List/09-equivalence.c)
     + [Makefile](./Linked-List/Makefile)
 + [Tree](./Tree)
-    + [AVL-Tree.c](./Tree/AVL-Tree.c)
-    + [Binary-Tree.c](./Tree/Binary-Tree.c)
-    + [Red-Black-Tree.c](./Tree/Red-Black-Tree.c)
+    + [binary-search-tree.c](./Tree/binary-search-tree.c)
+    + [avl-tree.c](./Tree/avl-tree.c)
+    + [red-black-tree.c](./Tree/red-black-tree.c)
+    + [Makefile](./Tree/Makefile)
 + Heap
     + [01-simple-max-heap.c](./Heap/01-simple-max-heap.c)
     + [Makefile](./Heap/Makefile)
