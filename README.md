@@ -33,7 +33,6 @@
     + [01-return-array.c](./Array/01-return-array.c)
     + [02-dynamic-2d-array.c](./Array/02-dynamic-2d-array.c)
     + [Makefile](./Array/Makefile)
-+ Sparse Matrix
 + [Stack](./Stack)
     + [01-by-static-array.c](./Stack/01-by-static-array.c)
     + [02-by-linked-list.c](./Stack/02-by-linked-list.c)
@@ -66,7 +65,6 @@
 + Heap
     + [01-simple-max-heap.c](./Heap/01-simple-max-heap.c)
     + [Makefile](./Heap/Makefile)
-+ Graph
 + Sorting
     + [bubble-sort.c](./Sorting/bubble-sort.c)
     + [insertion-sort.c](./Sorting/insertion-sort.c)
@@ -76,6 +74,15 @@
     + [README.md](./Sorting/README.md)
     + [Makefile](./Sorting/Makefile)
 
+## 如何執行
+
+每個子資料夾內皆有 Makefile，只要切換到對應資料夾運行，`make all` 或 `make` 就可以編譯範例程式。範例程式會放在 `bin` 資料夾中。`make clean` 可以清空 `bin`
+
+也可以使用 docker 建立執行環境
+
+```sh
+docker-compose up -d
+```
 
 ## C 與 C++ 不同之處
 

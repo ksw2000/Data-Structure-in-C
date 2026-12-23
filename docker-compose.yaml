@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  data-structure-in-c:
+    build:
+        context: .
+    container_name: data-structure-in-c
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    tty: true
